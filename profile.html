@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+    <title>Document</title>
+  </head>
+ <body>
+ <header>
+          <header>
+         <a class="brand" href="{{ url_for('home') }}"><span class="logo"></span>Student Dicrectory</a>
+        <nav class="nav" aria-label="Main">
+            <ul>
+            <a href="{{url_for('profile')}}">Student Dicrectory</a>
+            <li><a href="{{ url_for('home') }}" class="active" aria-current="page">home</a></li>
+            <li><a href="{{url_for('register')}}">register</a></li>
+            <li><a href="{{url_for('students')}}">Students</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  <main class="page">
+    <div class="profile">
+      <aside class="profile-side">
+        <figure>
+          <img class="avatar" src="{{(url_for('static', filename='jane-doe.svg'))}}" alt="Jane Doe" width="160" height="160">
+          <figcaption>benyapa 6601001</figcaption>
+        </figure>
+      </aside>
+
+      <div class="profile-body">
+        <h1>Jane Doe</h1>
+
+        <h2>Student information</h2>
+        <table>
+          <caption>Personal details</caption>
+          <tbody>
+            <tr>
+              <th scope="row">Student ID</th>
+              <td>6601001</td>
+            </tr>
+            <tr>
+              <th scope="row">Email</th>
+              <td>jane.doe@example.com</td>
+            </tr>
+            <tr>
+              <th scope="row">Major</th>
+              <td>Computer Science</td>
+            </tr>
+            <tr>
+              <th scope="row">Year</th>
+              <td>2</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>Grades</h2>
+        <table>
+          <caption>Semester 1/2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Code</th>
+              <th scope="col">Course</th>
+              <th scope="col">Credits</th>
+              <th scope="col">Grade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CS101</td>
+              <td>Introduction to Programming</td>
+              <td>3</td>
+              <td>A</td>
+            </tr>
+            <tr>
+              <td>MA101</td>
+              <td>Calculus 1</td>
+              <td>3</td>
+              <td>B+</td>
+            </tr>
+            <tr>
+              <td>EN101</td>
+              <td>English Communication</td>
+              <td>2</td>
+              <td>A</td>
+            </tr>
+            <tr>
+              <td>PH101</td>
+              <td>Physics 1</td>
+              <td>3</td>
+              <td>C+</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th>GPA</th>
+              <td colspan="3">Calculated with Python in Chapter 5</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <p><a href="{{ url_for('home') }}">&larr; Back to students</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Student Directory · Web Development with Flask</p>
+  </footer>
+</body>
+</html>

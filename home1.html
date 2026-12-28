@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+         <a class="brand" href="{{ url_for('home') }}"><span class="logo"></span>Student Dicrectory</a>
+        <nav class="nav" aria-label="Main">
+            <ul>
+            <a href="{{url_for('profile')}}">Student Dicrectory</a>
+            <li><a href="{{ url_for('home') }}" class="active" aria-current="page">home</a></li>
+            <li><a href="{{url_for('register')}}">register</a></li>
+            <li><a href="{{url_for('students')}}">Students</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <div class="hero-text">        
+            <h1>Kepp every student in one place</h1>
+            <p class="lead">register students, check their emails and see everyone in one clean list</p>
+            <a class="btn" href="{{url_for('register')}}">Get start</a>
+        </div>
+        <div class="hero-art"></div>
+    </main>
+
+    <footer>
+            <p>&copy; 2026 student Dicrectory web Development with flask</p>
+    </footer>
+</body>
+</html>

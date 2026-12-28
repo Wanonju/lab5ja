@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+    <title>Document</title>
+  </head>
+  <body>
+   <header>
+         <a class="brand" href="{{ url_for('home') }}"><span class="logo"></span>Student Dicrectory</a>
+        <nav class="nav" aria-label="Main">
+            <ul>
+            <a href="{{url_for('profile')}}">Student Dicrectory</a>
+            <li><a href="{{ url_for('home') }}" class="active" aria-current="page">home</a></li>
+            <li><a href="{{url_for('register')}}">register</a></li>
+            <li><a href="{{url_for('students')}}">Students</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  <main class="page">
+    <h1 class="center">Register a student</h1>
+    <p class="lead center">Add a new student to the directory.</p>
+    <form class="card" action="{{url_for('welcome')}}" method="post">
+      <div class="form-grid">
+        <div class="field">
+          <label for="first_name">First name</label>
+          <input type="text" id="first_name" autocomplete="given-name" name="first_name" required />
+        </div>
+
+        <div class="field">
+          <label for="last_name">Last name</label>
+          <input type="text" id="last_name" autocomplete="family-name" name="last_name" required />
+        </div>
+
+        <div class="field span-2">
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email" name="email" required />
+        </div>
+
+        <div class="field">
+          <label for="student_id">Student ID</label>
+          <input
+            type="text"
+            id="student_id"
+            name="student_id"
+            inputmode="numeric"
+            pattern="[0-9]{7}"
+            placeholder="6601001"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="major">Major</label>
+          <select id="major" name="major" required>
+            <option value="">Choose a major</option>
+            <option value="CS">CS</option>
+            <option value="IS">IS</option>
+            <option value="BA">BA</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>Year</legend>
+            <div class="field span-2">
+              <div class="choices">
+                <label class="choice">
+                  <input type="radio" name="year" value="1" required /> 1
+                </label>
+                <label class="choice">
+                  <input type="radio" name="year" value="2" /> 2
+                </label>
+                <label class="choice">
+                  <input type="radio" name="year" value="3" /> 3
+                </label>
+                <label class="choice">
+                  <input type="radio" name="year" value="4" /> 4
+                </label>
+              </div>
+            </div>
+        </fieldset>
+        <div class="field span-2">
+          <span class="field-title">Interests</span>
+          <div class="choices">
+            <label class="choice">
+              <input type="checkbox" name="interests" value="coding" /> Coding
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="interests" value="design" /> Design
+            </label>
+            <label class="choice">
+              <input type="checkbox" name="interests" value="data" /> Data
+            </label>
+          </div>
+        </div>
+
+        <div class="field span-2">
+          <label for="note">Note</label>
+          <textarea id="note" name="note"></textarea>
+        </div>
+
+        <div class="field span-2">
+          <label class="choice">
+            <input type="checkbox" name="confirm" required /> I confirm the information is correct
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-block" type="submit">Submit</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Student Directory · Web Development with Flask</p>
+  </footer>
+</body>
+</html>

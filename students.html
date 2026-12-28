@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="stylesheet" href="{{ url_for('static', filename='style1.css') }}">
+    <title>Document</title>
+  </head>
+  <body>
+   <header>
+         <a class="brand" href="{{ url_for('home') }}"><span class="logo"></span>Student Dicrectory</a>
+        <nav class="nav" aria-label="Main">
+            <ul>
+            <a href="{{url_for('profile')}}">Student Dicrectory</a>
+            <li><a href="{{ url_for('home') }}" class="active" aria-current="page">home</a></li>
+            <li><a href="{{url_for('register')}}">register</a></li>
+            <li><a href="{{url_for('students')}}">Students</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  <main class="page">
+    <div class="page-header">
+      <h1>Students</h1>
+      <a class="btn" href="{{url_for('register')}}">+ Add student</a>
+    </div>
+
+    <table>
+      <caption>Registered students (sample data)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="{{ url_for('home') }}">Doe, Jane</a></td>
+          <td>jane.doe@example.com</td>
+          <td><span class="badge badge-valid"><span class="dot"></span>Valid</span></td>
+        </tr>
+        <tr>
+          <td>Smith, John</td>
+          <td>john.smith@example.org</td>
+          <td><span class="badge badge-valid"><span class="dot"></span>Valid</span></td>
+        </tr>
+        <tr>
+          <td>Lee, Sam</td>
+          <td>sam.lee@example.com</td>
+          <td><span class="badge badge-invalid"><span class="dot"></span>Invalid</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Student Directory · Web Development with Flask</p>
+  </footer>
+</body>
+</html>
